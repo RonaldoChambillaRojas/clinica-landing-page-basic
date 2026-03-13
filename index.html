@@ -11,12 +11,12 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:        #ffffff;
-      --bg-muted:  #f9fafb;
-      --border:    #e5e7eb;
-      --text:      #111827;
-      --muted:     #6b7280;
-      --radius:    8px;
+      --bg:       #ffffff;
+      --bg-muted: #f9fafb;
+      --border:   #e5e7eb;
+      --text:     #111827;
+      --muted:    #6b7280;
+      --radius:   8px;
     }
 
     html { scroll-behavior: smooth; }
@@ -32,7 +32,7 @@
 
     /* ── NAV ─────────────────────────────────── */
     nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       height: 60px;
       background: rgba(255,255,255,0.92);
       backdrop-filter: blur(8px);
@@ -53,10 +53,7 @@
       font-size: 11px; color: white; font-weight: 700;
     }
     .nav-links { display: flex; gap: 1.5rem; list-style: none; }
-    .nav-links a {
-      font-size: 0.83rem; color: var(--muted);
-      text-decoration: none; transition: color .15s;
-    }
+    .nav-links a { font-size: 0.83rem; color: var(--muted); text-decoration: none; transition: color .15s; }
     .nav-links a:hover { color: var(--text); }
     .nav-btn {
       font-size: 0.82rem; font-weight: 500;
@@ -69,8 +66,7 @@
     .hamburger {
       display: none; background: none; border: 1px solid var(--border);
       cursor: pointer; color: var(--text); font-size: 1rem;
-      padding: 5px 9px; border-radius: var(--radius);
-      margin-left: auto;
+      padding: 5px 9px; border-radius: var(--radius); margin-left: auto;
     }
 
     /* ── LAYOUT ──────────────────────────────── */
@@ -87,6 +83,19 @@
       color: var(--text); margin-bottom: .5rem;
     }
     .section-desc { font-size: 0.88rem; color: var(--muted); max-width: 460px; margin-bottom: 2rem; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 18px; border-radius: var(--radius);
+      font-size: 0.83rem; font-weight: 500;
+      text-decoration: none; cursor: pointer; border: none;
+      transition: opacity .2s, background .2s;
+      font-family: inherit;
+    }
+    .btn-dark { background: var(--text); color: white; }
+    .btn-dark:hover { opacity: .82; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--bg-muted); }
 
     /* ── HERO ────────────────────────────────── */
     #inicio {
@@ -112,18 +121,6 @@
     }
     .hero-texto p { color: var(--muted); font-size: 0.93rem; max-width: 400px; margin-bottom: 1.6rem; }
     .hero-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 9px 18px; border-radius: var(--radius);
-      font-size: 0.83rem; font-weight: 500;
-      text-decoration: none; cursor: pointer; border: none;
-      transition: opacity .2s, background .2s;
-      font-family: inherit;
-    }
-    .btn-dark { background: var(--text); color: white; }
-    .btn-dark:hover { opacity: .82; }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { background: var(--bg-muted); }
     .hero-stats {
       display: flex; gap: 1.8rem; margin-top: 1.8rem;
       padding-top: 1.5rem; border-top: 1px solid var(--border);
@@ -137,37 +134,109 @@
       background: var(--bg-muted);
     }
     .hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .img-placeholder {
-      width: 100%; height: 100%; min-height: 260px;
-      display: flex; flex-direction: column;
+
+    /* ── SERVICIOS — CARRUSEL ────────────────── */
+    #servicios {
+      background: var(--bg-muted);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    #servicios .container { overflow: visible; }
+
+    /* Pista de scroll infinito */
+    .carousel-track-wrapper {
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+      margin: 0 -5%;
+      padding: 12px 0;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 16px;
+      width: max-content;
+      animation: scroll-left 28s linear infinite;
+    }
+    .carousel-track.paused { animation-play-state: paused; }
+
+    @keyframes scroll-left {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Cada tarjeta del carrusel */
+    .s-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.6rem 1.4rem;
+      width: 200px;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+      user-select: none;
+    }
+    .s-card:hover {
+      border-color: #d1d5db;
+      box-shadow: 0 4px 16px rgba(0,0,0,.07);
+      transform: translateY(-2px);
+    }
+    .s-ico { font-size: 1.6rem; margin-bottom: 1rem; line-height: 1; }
+    .s-card h3 { font-size: 0.9rem; font-weight: 600; margin-bottom: .35rem; }
+    .s-card p  { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+    /* Estado blur cuando hay una card activa */
+    .carousel-track.has-active .s-card:not(.active) {
+      filter: blur(1.5px);
+      opacity: .45;
+      pointer-events: none;
+    }
+
+    /* ── MODAL DE SERVICIO ───────────────────── */
+    .service-backdrop {
+      display: none;
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,.35);
+      backdrop-filter: blur(4px);
       align-items: center; justify-content: center;
-      gap: 8px; color: var(--muted);
     }
-    .img-placeholder svg { opacity: .25; }
-    .img-placeholder p { font-size: 0.78rem; }
+    .service-backdrop.open { display: flex; }
 
-    /* ── SERVICIOS ───────────────────────────── */
-    #servicios { background: var(--bg-muted); border-bottom: 1px solid var(--border); }
-
-    .servicios-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 1px; border: 1px solid var(--border);
-      border-radius: 10px; overflow: hidden;
-      background: var(--border);
+    .service-modal {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      width: min(480px, 90vw);
+      position: relative;
+      animation: modal-in .22s ease;
     }
-    .s-item {
-      background: white; padding: 1.4rem 1.2rem;
+    @keyframes modal-in {
+      from { opacity: 0; transform: scale(.96) translateY(8px); }
+      to   { opacity: 1; transform: scale(1)  translateY(0); }
+    }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px;
+      background: var(--bg-muted); border: 1px solid var(--border);
+      border-radius: 6px; width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: .9rem; color: var(--muted);
       transition: background .15s;
     }
-    .s-item:hover { background: var(--bg-muted); }
-    .s-ico { font-size: 1.3rem; margin-bottom: .8rem; line-height: 1; }
-    .s-item h3 { font-size: 0.87rem; font-weight: 600; margin-bottom: .3rem; }
-    .s-item p { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+    .modal-close:hover { background: var(--border); }
+    .modal-ico { font-size: 2.2rem; margin-bottom: 1rem; }
+    .service-modal h2 { font-size: 1.2rem; font-weight: 600; margin-bottom: .5rem; }
+    .service-modal p  { font-size: 0.88rem; color: var(--muted); line-height: 1.65; margin-bottom: .8rem; }
+    .service-modal p:last-child { margin-bottom: 0; }
+    .modal-tag {
+      display: inline-block;
+      background: var(--bg-muted); border: 1px solid var(--border);
+      border-radius: 50px; padding: 3px 11px;
+      font-size: 0.72rem; color: var(--muted); margin-bottom: 1rem;
+    }
 
     /* ── EQUIPO ──────────────────────────────── */
     #equipo { border-bottom: 1px solid var(--border); }
-
     .equipo-layout {
       display: grid; grid-template-columns: 1fr 2fr;
       gap: 60px; align-items: start;
@@ -180,14 +249,10 @@
       background: var(--bg-muted);
     }
     .equipo-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .doctores-lista {
-      border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
-    }
+    .doctores-lista { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
     .doctor-row {
       display: flex; align-items: center; gap: 1rem;
-      padding: .9rem 1.1rem;
-      border-bottom: 1px solid var(--border);
+      padding: .9rem 1.1rem; border-bottom: 1px solid var(--border);
       transition: background .15s;
     }
     .doctor-row:last-child { border-bottom: none; }
@@ -196,15 +261,13 @@
       width: 34px; height: 34px; border-radius: 50%;
       background: var(--bg-muted); border: 1px solid var(--border);
       display: flex; align-items: center; justify-content: center;
-      font-size: 0.68rem; font-weight: 600; color: var(--muted);
-      flex-shrink: 0;
+      font-size: 0.68rem; font-weight: 600; color: var(--muted); flex-shrink: 0;
     }
     .doctor-row h3 { font-size: 0.87rem; font-weight: 500; }
     .doctor-row span { font-size: 0.77rem; color: var(--muted); }
 
     /* ── NOTICIAS ────────────────────────────── */
     #noticias { background: var(--bg-muted); border-bottom: 1px solid var(--border); }
-
     .noticias-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -216,27 +279,22 @@
       transition: box-shadow .2s;
     }
     .noticia-card:hover { box-shadow: 0 2px 10px rgba(0,0,0,.06); }
-    .n-top {
-      display: flex; align-items: center; gap: .6rem;
-      margin-bottom: .9rem;
-    }
+    .n-top { display: flex; align-items: center; gap: .6rem; margin-bottom: .9rem; }
     .n-av {
       width: 26px; height: 26px; border-radius: 50%;
       background: var(--bg-muted); border: 1px solid var(--border);
       display: flex; align-items: center; justify-content: center;
-      font-size: 0.62rem; font-weight: 600; color: var(--muted);
-      flex-shrink: 0;
+      font-size: 0.62rem; font-weight: 600; color: var(--muted); flex-shrink: 0;
     }
     .n-meta p:first-child { font-size: 0.77rem; font-weight: 500; }
-    .n-meta p:last-child { font-size: 0.7rem; color: var(--muted); }
+    .n-meta p:last-child  { font-size: 0.7rem; color: var(--muted); }
     .n-badge {
-      margin-left: auto;
-      border: 1px solid var(--border); border-radius: 50px;
-      padding: 2px 8px; font-size: 0.65rem; color: var(--muted);
-      white-space: nowrap;
+      margin-left: auto; border: 1px solid var(--border);
+      border-radius: 50px; padding: 2px 8px;
+      font-size: 0.65rem; color: var(--muted); white-space: nowrap;
     }
     .noticia-card h3 { font-size: 0.86rem; font-weight: 600; margin-bottom: .35rem; line-height: 1.4; }
-    .noticia-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
+    .noticia-card p  { font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
     .n-fecha {
       margin-top: .75rem; font-size: 0.7rem; color: var(--muted);
       display: flex; align-items: center; gap: 4px;
@@ -244,7 +302,6 @@
 
     /* ── CONTACTO ────────────────────────────── */
     #contacto { border-bottom: 1px solid var(--border); }
-
     .contacto-layout {
       display: grid; grid-template-columns: 1fr 1fr;
       gap: 60px; align-items: start;
@@ -254,14 +311,90 @@
     .horario-tabla tr:last-child { border-bottom: none; }
     .horario-tabla td { padding: 10px 0; color: var(--muted); }
     .horario-tabla td:first-child { color: var(--text); font-weight: 500; }
-    .open  { color: #16a34a !important; font-weight: 500 !important; }
-    .closed{ color: #dc2626 !important; }
+    .open   { color: #16a34a !important; font-weight: 500 !important; }
+    .closed { color: #dc2626 !important; }
 
     .info-items { display: flex; flex-direction: column; gap: .75rem; margin-top: 1.4rem; }
     .info-item { display: flex; gap: .65rem; align-items: flex-start; }
     .info-item svg { flex-shrink: 0; margin-top: 2px; opacity: .5; }
     .info-item p { font-size: 0.84rem; color: var(--muted); }
     .info-item strong { color: var(--text); font-weight: 500; display: block; font-size: 0.84rem; }
+
+    /* Botón abrir formulario */
+    .btn-form-trigger {
+      margin-top: 1.6rem;
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--text); color: white;
+      border: none; padding: 9px 18px;
+      border-radius: var(--radius); cursor: pointer;
+      font-size: 0.83rem; font-weight: 500; font-family: inherit;
+      transition: opacity .2s;
+    }
+    .btn-form-trigger:hover { opacity: .82; }
+
+    /* ── MODAL FORMULARIO ────────────────────── */
+    .form-backdrop {
+      display: none;
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,.35);
+      backdrop-filter: blur(4px);
+      align-items: center; justify-content: center;
+      padding: 1rem;
+    }
+    .form-backdrop.open { display: flex; }
+
+    .form-modal {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      width: min(500px, 100%);
+      position: relative;
+      animation: modal-in .22s ease;
+    }
+    .form-modal h2 { font-size: 1.1rem; font-weight: 600; margin-bottom: .3rem; }
+    .form-modal > p { font-size: 0.83rem; color: var(--muted); margin-bottom: 1.5rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+    .form-group { display: flex; flex-direction: column; gap: .35rem; margin-bottom: .9rem; }
+    .form-group label { font-size: 0.78rem; font-weight: 500; color: var(--text); }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      font-family: inherit; font-size: 0.85rem;
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 8px 11px; color: var(--text);
+      background: var(--bg); outline: none;
+      transition: border-color .15s;
+      width: 100%;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: #9ca3af; }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-group select { appearance: none; cursor: pointer; }
+
+    .form-submit {
+      width: 100%; margin-top: .4rem;
+      background: var(--text); color: white;
+      border: none; border-radius: var(--radius);
+      padding: 10px; font-size: 0.88rem; font-weight: 500;
+      font-family: inherit; cursor: pointer; transition: opacity .2s;
+    }
+    .form-submit:hover { opacity: .82; }
+
+    .form-success {
+      display: none; text-align: center;
+      padding: 2rem 0 1rem;
+    }
+    .form-success .check {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: #dcfce7; border: 1px solid #bbf7d0;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1rem; font-size: 1.2rem;
+    }
+    .form-success h3 { font-size: 1rem; font-weight: 600; margin-bottom: .4rem; }
+    .form-success p  { font-size: 0.85rem; color: var(--muted); }
 
     /* ── FOOTER ──────────────────────────────── */
     footer {
@@ -291,8 +424,9 @@
         display: flex; flex-direction: column;
         position: fixed; top: 60px; left: 0; right: 0;
         background: white; border-bottom: 1px solid var(--border);
-        padding: 1.2rem 5%; gap: 1rem;
+        padding: 1.2rem 5%; gap: 1rem; z-index: 99;
       }
+      .form-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -321,7 +455,7 @@
     <div class="hero-texto">
       <div class="hero-tag"><span></span> Centro médico certificado</div>
       <h1>Tu salud,<br/>nuestra prioridad</h1>
-      <p>Más de 15 años brindando atención médica integral con especialistas certificados y tecnología de diagnóstico avanzada.</p>
+      <p>Más de 15 años liderando con integridad y calidez humana. Unimos medicina de vanguardia, especialistas certificados y un trato personalizado para transformar tu bienestar y el de tu familia en cada etapa de la vida.</p>
       <div class="hero-actions">
         <a href="#servicios" class="btn btn-dark">Ver servicios</a>
         <a href="#equipo" class="btn btn-outline">Nuestro equipo</a>
@@ -339,55 +473,78 @@
   </div>
 </section>
 
-<!-- SERVICIOS -->
+<!-- SERVICIOS — CARRUSEL INFINITO -->
 <section id="servicios">
   <div class="container">
     <div class="reveal">
       <p class="section-label">Especialidades</p>
       <h2 class="section-title">Nuestros servicios</h2>
-      <p class="section-desc">Atención integral para toda la familia con especialistas en cada área.</p>
+      <p class="section-desc">Haz clic en cualquier servicio para conocer más detalles.</p>
     </div>
+  </div>
 
-    <div class="servicios-grid reveal">
-      <div class="s-item">
+  <div class="carousel-track-wrapper reveal" id="carouselWrapper">
+    <div class="carousel-track" id="carouselTrack">
+      <div class="s-card" data-id="cardiologia">
         <div class="s-ico">🫀</div>
         <h3>Cardiología</h3>
         <p>Diagnóstico y tratamiento de enfermedades cardíacas.</p>
       </div>
-      <div class="s-item">
+      <div class="s-card" data-id="pediatria">
         <div class="s-ico">👶</div>
         <h3>Pediatría</h3>
         <p>Seguimiento del desarrollo y salud infantil.</p>
       </div>
-      <div class="s-item">
+      <div class="s-card" data-id="neurologia">
         <div class="s-ico">🧠</div>
         <h3>Neurología</h3>
         <p>Evaluación del sistema nervioso central.</p>
       </div>
-      <div class="s-item">
+      <div class="s-card" data-id="traumatologia">
         <div class="s-ico">🦴</div>
         <h3>Traumatología</h3>
         <p>Cirugía ortopédica y rehabilitación.</p>
       </div>
-      <div class="s-item">
+      <div class="s-card" data-id="oftalmologia">
         <div class="s-ico">👁️</div>
         <h3>Oftalmología</h3>
         <p>Exámenes visuales y cirugía ocular.</p>
       </div>
-      <div class="s-item">
+      <div class="s-card" data-id="laboratorio">
         <div class="s-ico">🧪</div>
         <h3>Laboratorio</h3>
         <p>Resultados en pocas horas, alta precisión.</p>
+      </div>
+      <div class="s-card" data-id="ginecologia">
+        <div class="s-ico">🌸</div>
+        <h3>Ginecología</h3>
+        <p>Salud femenina integral en todas las etapas.</p>
+      </div>
+      <div class="s-card" data-id="radiologia">
+        <div class="s-ico">🩻</div>
+        <h3>Radiología</h3>
+        <p>Imágenes diagnósticas de alta resolución.</p>
       </div>
     </div>
   </div>
 </section>
 
+<!-- MODAL DE SERVICIO -->
+<div class="service-backdrop" id="serviceBackdrop">
+  <div class="service-modal" id="serviceModal">
+    <button class="modal-close" id="serviceClose">✕</button>
+    <div class="modal-ico" id="modalIco"></div>
+    <div class="modal-tag" id="modalTag">Especialidad médica</div>
+    <h2 id="modalTitle"></h2>
+    <p id="modalDesc1"></p>
+    <p id="modalDesc2"></p>
+  </div>
+</div>
+
 <!-- EQUIPO -->
 <section id="equipo">
   <div class="container">
     <div class="equipo-layout">
-
       <div class="equipo-intro reveal">
         <p class="section-label">Profesionales</p>
         <h2 class="section-title">Nuestro equipo</h2>
@@ -400,34 +557,21 @@
       <div class="doctores-lista reveal">
         <div class="doctor-row">
           <div class="doctor-av">AF</div>
-          <div>
-            <h3>Dra. Ana Flores</h3>
-            <span>Cardióloga — 18 años de experiencia</span>
-          </div>
+          <div><h3>Dra. Ana Flores</h3><span>Cardióloga — 18 años de experiencia</span></div>
         </div>
         <div class="doctor-row">
           <div class="doctor-av">CM</div>
-          <div>
-            <h3>Dr. Carlos Mendoza</h3>
-            <span>Neurólogo — Docente universitario</span>
-          </div>
+          <div><h3>Dr. Carlos Mendoza</h3><span>Neurólogo — Docente universitario</span></div>
         </div>
         <div class="doctor-row">
           <div class="doctor-av">LP</div>
-          <div>
-            <h3>Dra. Lucía Paredes</h3>
-            <span>Pediatra — Especialista en desarrollo infantil</span>
-          </div>
+          <div><h3>Dra. Lucía Paredes</h3><span>Pediatra — Especialista en desarrollo infantil</span></div>
         </div>
         <div class="doctor-row">
           <div class="doctor-av">RC</div>
-          <div>
-            <h3>Dr. Roberto Chávez</h3>
-            <span>Traumatólogo — Cirugía artroscópica</span>
-          </div>
+          <div><h3>Dr. Roberto Chávez</h3><span>Traumatólogo — Cirugía artroscópica</span></div>
         </div>
       </div>
-
     </div>
   </div>
 </section>
@@ -442,8 +586,6 @@
     </div>
 
     <div class="noticias-grid">
-
-      <!-- NOTICIA 1 — edita nombre, iniciales, título, texto y fecha -->
       <div class="noticia-card reveal">
         <div class="n-top">
           <div class="n-av">JP</div>
@@ -458,7 +600,6 @@
         </div>
       </div>
 
-      <!-- NOTICIA 2 -->
       <div class="noticia-card reveal">
         <div class="n-top">
           <div class="n-av">MR</div>
@@ -473,7 +614,6 @@
         </div>
       </div>
 
-      <!-- NOTICIA 3 -->
       <div class="noticia-card reveal">
         <div class="n-top">
           <div class="n-av">LC</div>
@@ -488,7 +628,6 @@
         </div>
       </div>
 
-      <!-- NOTICIA 4 -->
       <div class="noticia-card reveal">
         <div class="n-top">
           <div class="n-av">SV</div>
@@ -502,7 +641,6 @@
           10 de marzo, 2025
         </div>
       </div>
-
     </div>
   </div>
 </section>
@@ -544,11 +682,77 @@
             <p><strong>Correo</strong>citas@clinicamedivida.com</p>
           </div>
         </div>
+
+        <button class="btn-form-trigger" id="openFormBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Solicitar una cita
+        </button>
       </div>
 
     </div>
   </div>
 </section>
+
+<!-- MODAL FORMULARIO -->
+<div class="form-backdrop" id="formBackdrop">
+  <div class="form-modal">
+    <button class="modal-close" id="formClose">✕</button>
+
+    <div id="formContent">
+      <h2>Solicitar una cita</h2>
+      <p>Completa el formulario y nos pondremos en contacto contigo a la brevedad.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">Nombre</label>
+          <input type="text" id="fname" placeholder="Ana" />
+        </div>
+        <div class="form-group">
+          <label for="lname">Apellido</label>
+          <input type="text" id="lname" placeholder="García" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="femail">Correo electrónico</label>
+        <input type="email" id="femail" placeholder="ana@ejemplo.com" />
+      </div>
+
+      <div class="form-group">
+        <label for="fphone">Teléfono</label>
+        <input type="tel" id="fphone" placeholder="(01) 234-5678" />
+      </div>
+
+      <div class="form-group">
+        <label for="fservice">Especialidad</label>
+        <select id="fservice">
+          <option value="" disabled selected>Selecciona una especialidad</option>
+          <option>Cardiología</option>
+          <option>Pediatría</option>
+          <option>Neurología</option>
+          <option>Traumatología</option>
+          <option>Oftalmología</option>
+          <option>Laboratorio</option>
+          <option>Ginecología</option>
+          <option>Radiología</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="fmsg">Mensaje (opcional)</label>
+        <textarea id="fmsg" placeholder="Cuéntanos brevemente el motivo de tu consulta..."></textarea>
+      </div>
+
+      <button class="form-submit" id="formSubmit">Enviar solicitud</button>
+    </div>
+
+    <div class="form-success" id="formSuccess">
+      <div class="check">✓</div>
+      <h3>¡Solicitud enviada!</h3>
+      <p>Nos pondremos en contacto contigo en las próximas 24 horas para confirmar tu cita.</p>
+    </div>
+  </div>
+</div>
 
 <!-- FOOTER -->
 <footer>
@@ -563,22 +767,163 @@
 </footer>
 
 <script>
-  // Hamburger
+  /* ── NAV hamburger ── */
   const menuBtn = document.getElementById('menuBtn');
   const navLinks = document.getElementById('navLinks');
   menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
   navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
 
-  // Scroll reveal
+  /* ── Scroll reveal ── */
   const obs = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
     });
   }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-
   document.querySelectorAll('.reveal').forEach((el, i) => {
     el.style.transitionDelay = (i % 4) * 55 + 'ms';
     obs.observe(el);
+  });
+
+  /* ── CARRUSEL INFINITO ── */
+  const track = document.getElementById('carouselTrack');
+
+  // Duplicar tarjetas para el bucle continuo
+  const originalCards = Array.from(track.querySelectorAll('.s-card'));
+  originalCards.forEach(card => {
+    const clone = card.cloneNode(true);
+    clone.setAttribute('data-clone', 'true');
+    track.appendChild(clone);
+  });
+
+  // Datos del modal por servicio
+  const serviceData = {
+    cardiologia: {
+      ico: '🫀', tag: 'Especialidad médica',
+      title: 'Cardiología',
+      desc1: 'Nuestro equipo de cardiólogos ofrece diagnóstico y tratamiento integral de enfermedades del corazón, incluyendo hipertensión arterial, insuficiencia cardíaca, arritmias y cardiopatías congénitas.',
+      desc2: 'Contamos con ecocardiografías, electrocardiogramas, pruebas de esfuerzo y holter de 24 horas, disponibles de lunes a viernes.'
+    },
+    pediatria: {
+      ico: '👶', tag: 'Especialidad médica',
+      title: 'Pediatría',
+      desc1: 'Brindamos atención médica a niños y adolescentes desde el nacimiento hasta los 17 años. Consultas de rutina, control de crecimiento, vacunación y manejo de enfermedades agudas.',
+      desc2: 'Nuestras pediatras tienen formación en desarrollo infantil y trabajan de la mano con los padres para garantizar el bienestar integral de cada niño.'
+    },
+    neurologia: {
+      ico: '🧠', tag: 'Especialidad médica',
+      title: 'Neurología',
+      desc1: 'Evaluación y tratamiento de enfermedades del sistema nervioso central y periférico, incluyendo migrañas, epilepsia, enfermedades neurodegenerativas y trastornos del movimiento.',
+      desc2: 'Disponemos de electroencefalografía (EEG) y coordinamos estudios de resonancia magnética con nuestro equipo de radiología.'
+    },
+    traumatologia: {
+      ico: '🦴', tag: 'Especialidad médica',
+      title: 'Traumatología',
+      desc1: 'Cirugía ortopédica y traumatológica especializada en artroscopia de rodilla y hombro, reemplazos articulares, fracturas y lesiones deportivas.',
+      desc2: 'Contamos con sala de rehabilitación física integrada al área de traumatología para garantizar una recuperación completa y guiada.'
+    },
+    oftalmologia: {
+      ico: '👁️', tag: 'Especialidad médica',
+      title: 'Oftalmología',
+      desc1: 'Exámenes visuales completos, tratamiento de glaucoma, cataratas, degeneración macular y cirugía refractiva láser para reducir el uso de lentes.',
+      desc2: 'Atendemos a pacientes de todas las edades. Agenda tu control anual de visión y detecta a tiempo cualquier patología ocular.'
+    },
+    laboratorio: {
+      ico: '🧪', tag: 'Servicio de apoyo',
+      title: 'Laboratorio Clínico',
+      desc1: 'Análisis de sangre, orina, perfil lipídico, pruebas hormonales, cultivos y más. Resultados disponibles en 2 a 4 horas con envío directo a tu correo.',
+      desc2: 'Nuestro laboratorio cumple estándares internacionales de calidad y cuenta con control de calidad externo certificado.'
+    },
+    ginecologia: {
+      ico: '🌸', tag: 'Especialidad médica',
+      title: 'Ginecología',
+      desc1: 'Atención integral de la salud femenina: consultas preventivas, Papanicolaou, colposcopía, seguimiento del embarazo y tratamiento de patologías ginecológicas.',
+      desc2: 'Nuestras especialistas priorizan un ambiente de confianza y calidez para cada paciente, en todas las etapas de la vida.'
+    },
+    radiologia: {
+      ico: '🩻', tag: 'Servicio de apoyo',
+      title: 'Radiología',
+      desc1: 'Imágenes diagnósticas de alta resolución: radiografías digitales, ecografías abdominales y obstétricas, mamografías y tomografías computarizadas.',
+      desc2: 'Los informes radiológicos son emitidos por radiólogos certificados y están disponibles en línea dentro de las 4 horas siguientes al estudio.'
+    }
+  };
+
+  // Pausa el carrusel cuando el ratón está encima
+  const wrapper = document.getElementById('carouselWrapper');
+  wrapper.addEventListener('mouseenter', () => track.classList.add('paused'));
+  wrapper.addEventListener('mouseleave', () => {
+    if (!track.classList.contains('has-active')) track.classList.remove('paused');
+  });
+
+  // Click en tarjeta — abrir modal
+  const backdrop = document.getElementById('serviceBackdrop');
+  const modal    = document.getElementById('serviceModal');
+
+  function openServiceModal(id) {
+    const data = serviceData[id];
+    if (!data) return;
+    document.getElementById('modalIco').textContent   = data.ico;
+    document.getElementById('modalTag').textContent   = data.tag;
+    document.getElementById('modalTitle').textContent = data.title;
+    document.getElementById('modalDesc1').textContent = data.desc1;
+    document.getElementById('modalDesc2').textContent = data.desc2;
+    backdrop.classList.add('open');
+    track.classList.add('paused', 'has-active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeServiceModal() {
+    backdrop.classList.remove('open');
+    track.classList.remove('paused', 'has-active');
+    document.body.style.overflow = '';
+  }
+
+  track.addEventListener('click', e => {
+    const card = e.target.closest('.s-card');
+    if (card) openServiceModal(card.dataset.id);
+  });
+
+  document.getElementById('serviceClose').addEventListener('click', closeServiceModal);
+  backdrop.addEventListener('click', e => { if (e.target === backdrop) closeServiceModal(); });
+
+  /* ── FORMULARIO MODAL ── */
+  const formBackdrop = document.getElementById('formBackdrop');
+  const formContent  = document.getElementById('formContent');
+  const formSuccess  = document.getElementById('formSuccess');
+
+  function openForm() {
+    formContent.style.display = 'block';
+    formSuccess.style.display = 'none';
+    formBackdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeForm() {
+    formBackdrop.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('openFormBtn').addEventListener('click', openForm);
+  document.querySelector('a.nav-btn').addEventListener('click', e => { e.preventDefault(); openForm(); });
+  document.getElementById('formClose').addEventListener('click', closeForm);
+  formBackdrop.addEventListener('click', e => { if (e.target === formBackdrop) closeForm(); });
+
+  document.getElementById('formSubmit').addEventListener('click', () => {
+    // Validación mínima
+    const email = document.getElementById('femail').value.trim();
+    const name  = document.getElementById('fname').value.trim();
+    if (!name || !email) {
+      document.getElementById('fname').style.borderColor = name  ? '' : '#dc2626';
+      document.getElementById('femail').style.borderColor = email ? '' : '#dc2626';
+      return;
+    }
+    formContent.style.display = 'none';
+    formSuccess.style.display = 'block';
+    // Cerrar automáticamente después de 3s
+    setTimeout(closeForm, 3000);
+  });
+
+  // Cerrar modales con Escape
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeServiceModal(); closeForm(); }
   });
 </script>
 </body>
